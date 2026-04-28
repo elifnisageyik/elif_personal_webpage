@@ -1,0 +1,196 @@
+:root {
+  --ana-yesil: #9FC131;  
+  --koyu-detay: #005C53;
+  --acik-arka-plan: #C7FFED;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  background-color: var(--acik-arka-plan);
+  color: #333;
+  text-align: center;
+}
+
+
+header {
+  background-color: var(--koyu-detay);
+  color: var(--acik-arka-plan);
+  padding: 40px;
+}
+
+nav {
+  background-color: #04433d; 
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--ana-yesil);
+}
+
+
+.interests-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  perspective: 1000px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 20px;
+  width: 160px;
+  cursor: pointer;
+  border-bottom: 5px solid var(--ana-yesil);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+  transform: translateY(-15px) rotateX(10deg);
+  color: white;
+  box-shadow: 0 20px 40px rgba(0, 92, 83, 0.2);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(45deg, var(--koyu-detay), var(--ana-yesil));
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--ana-yesil);
+  box-shadow: 0 0 10px rgba(159, 193, 49, 0.3);
+  transform: scale(1.02);
+}
+
+button {
+  background-color: var(--koyu-detay);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background-color: var(--ana-yesil);
+  color: var(--koyu-detay);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+
+footer {
+  background-color: var(--koyu-detay);
+  color: white;
+  padding: 20px;
+  margin-top: 50px;
+}
+
+.socials a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: var(--koyu-detay);
+  font-weight: bold;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.socials a:hover {
+  transform: translateY(-5px);
+  color: var(--ana-yesil);
+}
+
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 2000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 92, 83, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 30px;
+  border-radius: 20px;
+  width: 50%;
+  max-width: 500px;
+  text-align: center;
+  border-top: 8px solid #9FC131;
+  position: relative;
+  animation: modalAnim 0.4s ease;
+}
+
+@keyframes modalAnim {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+.close {
+  position: absolute;
+  right: 20px; top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #005C53;
+}
+
